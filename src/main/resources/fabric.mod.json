@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Team Radar MQTT",
   "description": "Encrypted team observations displayed as temporary Xaero waypoints.",
+  "authors": ["Benjamin"],
   "environment": "client",
   "entrypoints": { "meteor": ["tw.teamradar.TeamRadarAddon"] },
   "custom": { "meteor-client:color": "255,90,90" },
