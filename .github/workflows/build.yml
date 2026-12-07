@@ -43,6 +43,13 @@ jobs:
           jar tf "${jars[0]}" > jar-contents.txt
           grep -Fx 'fabric.mod.json' jar-contents.txt
           grep -Fx 'tw/teamradar/TeamRadarAddon.class' jar-contents.txt
+          unzip -p "${jars[0]}" fabric.mod.json | jq -e '
+            (.authors | type == "array" and length > 0 and all(.[]; type == "string" and length > 0)) and
+            (.entrypoints.meteor | index("tw.teamradar.TeamRadarAddon") != null) and
+            (.depends.minecraft == "1.21.11") and
+            (.depends.xaerominimap == "*") and
+            (.suggests.xaeroworldmap == "*")
+          ' > /dev/null
           cp "${jars[0]}" release/
           (cd release && sha256sum -- *.jar > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4

@@ -5,7 +5,7 @@
 ## 安裝（每位隊友都要裝）
 
 1. 使用 **Java 21、Minecraft Java 1.21.11、Fabric Loader 0.18.2 或更新版**。
-2. `mods` 放入：Meteor **1.21.11-SNAPSHOT**、Fabric API（1.21.11）、Xaero's Minimap **Fabric 1.21.11 相容版（不限制版本）**、其必要的 XaeroLib，以及自行編譯後 build/libs 中的 `team-radar-mc1.21.11-1.1.0.jar`。
+2. `mods` 放入：Meteor **1.21.11-SNAPSHOT**、Fabric API（1.21.11）、Xaero's Minimap **Fabric 1.21.11 相容版（不限制版本）**、其必要的 XaeroLib，以及自行編譯後 build/libs 中的 `team-radar-mc1.21.11-1.1.2.jar`。
 3. 要在大地圖查看，另外安裝 **Xaero's World Map 的 Fabric 1.21.11 相容版**；World Map 會透過 Minimap 的原生 waypoint 整合顯示。只裝 World Map 不夠。
 4. 進入遊戲，按 Meteor 預設的右 Shift，開啟 **Team Radar → team-radar** 的設定。填完後才啟用模組。
 
@@ -69,7 +69,7 @@ Windows：`gradlew.bat build`
 
 Linux / macOS：`chmod +x gradlew && ./gradlew build`
 
-Gradle 自動下載依賴；輸出為 `build/libs/team-radar-mc1.21.11-1.1.0.jar`（非 sources JAR）。
+Gradle 自動下載依賴；輸出為 `build/libs/team-radar-mc1.21.11-1.1.2.jar`（非 sources JAR）。
 
 `./gradlew protocolTest` 執行原有 Java 協定測試。若有專用本機測試 broker，可執行 `./gradlew protocolTest -PtestBrokerPort=1883` 測試實際 MQTT。此 broker 應只用於測試。GitHub Actions 已設定 push / pull request / 手動建置及 JAR artifact 上傳；預設分支 push 或手動執行且建置成功時，自動發布 GitHub prerelease。
 
@@ -92,3 +92,11 @@ Gradle 自動下載依賴；輸出為 `build/libs/team-radar-mc1.21.11-1.1.0.jar
 ## GitHub Actions 自動 prerelease
 
 將解壓後的專案根目錄（包含隱藏的 `.github`）推送到 GitHub。工作流程 `.github/workflows/build.yml` 會在 push、pull request、手動執行時使用 Java 21 進行 clean build 和 protocolTest，檢查產物並上傳 Artifact。預設分支（通常 main 或 master）push 或手動執行成功後，會自動建立獨立的 prerelease，標籤格式 `mc1.21.11-build.<run_number>.<run_attempt>`，附上正式 JAR 與 SHA256SUMS.txt。PR 與其他分支只建置、不發布。發布工作使用內建 GITHUB_TOKEN 的 contents: write 權限，無需額外 PAT；若組織政策禁止寫入，需由管理員調整。此流程不將 prerelease 設為 Latest 正式版。
+
+## 1.1.1 修正
+
+補上 Meteor 必要的 `authors` 欄位（沿用 LICENSE 的 Team Radar contributors），CI 發布前檢查成品 JAR 內的 metadata。Xaero 版本不限制。
+
+## 1.1.2 修正：只顯示隊友傳來的標點
+
+本機觀察只透過 MQTT 發送，不再直接加入本機標點。收到自己的 MQTT 回送訊息仍會依 sender UUID 忽略。A 看見 C 並發送時，只有收到該筆資料的 B 顯示 `[MQTT] C`；若 B 也獨立觀察並分享 C，A 仍可顯示 B 提供的標點。關閉 `publish-observations` 仍可接收隊友資料。保留時間、世界、維度、好友與隊友排除條件。

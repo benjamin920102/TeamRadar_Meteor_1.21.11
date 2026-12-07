@@ -14,3 +14,9 @@
 - CI updated to publish prereleases after a successful build on the repository default branch (push or manual dispatch). Pull requests and other branches only build. Workflow structure and embedded shell syntax checked locally; actual GitHub Actions execution and release publication are not verified.
 
 - Runtime metadata now accepts any Xaero Minimap version (`*`); World Map remains an unrestricted suggestion. No TeamRadar-specific XaeroLib version constraint. Development dependencies remain pinned for reproducible builds. Other Xaero versions have not been tested.
+
+- 1.1.1 hotfix: Add nonempty authors metadata using the existing LICENSE attribution. Meteor 1.21.11 AddonManager checks this field during initialization. CI now checks the packaged metadata before uploading or releasing. This hotfix has not been tested in Minecraft.
+
+- 1.1.2: Removed local merge from the publishing path in TeamRadar.onTick. The existing receive-side sender UUID filter remains. Source-path checks confirm exactly one merge call, in the receive loop; no Minecraft runtime test has been completed. MQTT protocol and Xaero integration unchanged.
+
+- 1.1.2 build attempt exit code: 1; see BUILD_ATTEMPT_1.1.2.log.

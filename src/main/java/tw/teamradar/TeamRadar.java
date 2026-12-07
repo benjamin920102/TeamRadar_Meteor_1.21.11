@@ -97,7 +97,8 @@ public final class TeamRadar extends Module {
                     if (list.size() >= 128) break;
                 }
                 Wire.Batch b = new Wire.Batch(1,mc.player.getUuidAsString(),session,++seq,now,server,dim,list);
-                link.send(b); merge(b,now,nano);
+                // Publish only. Local observations must never create local MQTT waypoints.
+                link.send(b);
             }
         }
         targets.entrySet().removeIf(x -> nano >= x.getValue().expires() || now-x.getValue().time() > ttl.get()*1000L || excluded(x.getValue().target().name()));
