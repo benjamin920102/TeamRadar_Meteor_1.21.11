@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "team-radar",
+  "version": "${version}",
+  "name": "Team Radar MQTT",
+  "description": "Encrypted team observations displayed as temporary Xaero waypoints.",
+  "environment": "client",
+  "entrypoints": { "meteor": ["tw.teamradar.TeamRadarAddon"] },
+  "custom": { "meteor-client:color": "255,90,90" },
+  "depends": {
+    "java": ">=21",
+    "minecraft": "${mc_version}",
+    "fabricloader": ">=${loader_version}",
+    "meteor-client": "*",
+    "xaerominimap": "*",
+    "fabric-api": "*"
+  },
+  "suggests": { "xaeroworldmap": "*" }
+}

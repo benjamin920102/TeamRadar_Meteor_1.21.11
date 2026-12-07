@@ -1,0 +1,24 @@
+[versions]
+mod-version = "1.1.0"
+minecraft = "1.21.11"
+yarn-mappings = "1.21.11+build.3"
+fabric-loader = "0.18.2"
+loom = "1.14-SNAPSHOT"
+meteor = "1.21.11-SNAPSHOT"
+xaero-minimap = "e0EvhWco"
+xaero-lib = "1.8.5"
+fabric-api = "0.141.3+1.21.11"
+paho = "1.2.5"
+
+[libraries]
+minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
+yarn = { module = "net.fabricmc:yarn", version.ref = "yarn-mappings" }
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+meteor-client = { module = "meteordevelopment:meteor-client", version.ref = "meteor" }
+xaero-minimap = { module = "maven.modrinth:1bokaNcj", version.ref = "xaero-minimap" }
+xaero-lib = { module = "xaero.lib:xaerolib-fabric-1.21.11", version.ref = "xaero-lib" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+paho = { module = "org.eclipse.paho:org.eclipse.paho.client.mqttv3", version.ref = "paho" }
+
+[plugins]
+fabric-loom = { id = "fabric-loom", version.ref = "loom" }

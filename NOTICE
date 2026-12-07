@@ -1,0 +1,1 @@
+Team Radar uses Eclipse Paho MQTT Java 1.2.5 (EPL-2.0 / EDL-1.0). The dependency JAR retains upstream notices. Gradle wrapper: Apache-2.0. Meteor and Xaero are separate third-party dependencies, not redistributed in the release ZIP. See README for sources.
